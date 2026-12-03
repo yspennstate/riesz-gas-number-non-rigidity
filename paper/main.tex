@@ -1,0 +1,337 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hyphens]{url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\title{Number non-rigidity in bulk limits of canonical Riesz gases}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{}
+\begin{document}
+\begin{abstract}
+Consider particles in $d$ dimensions with pair potential $|x|^{-s}$ at displacement $x$ and a uniform neutralizing background at unit density and fixed positive inverse temperature.
+In dimension $d\ge2$, for $d-2<s\le d-1$, every predictor of the number of particles in a unit cube from its exterior has an error probability bounded below by a positive constant.
+The bound holds for every local limit of the periodic gas and every spatially averaged bulk limit of the gas confined by hard walls.
+The proof compares all allocations of a bounded number of particles between two distant cubes while retaining the exterior potential level in each cube.
+\end{abstract}
+\maketitle
+\section{Introduction}
+For a locally finite point measure $X$ on $\R^d$, let $N_Q=X(Q)$ count its points in a Borel set $Q$, with multiplicity. Its law is \emph{number-rigid} if for each bounded Borel set $Q$ the count $N_Q$ is almost surely a measurable function of the restriction $X|_{Q^c}$. In a finite system with a prescribed total count, subtraction gives exactly this function. The question in infinite volume is whether the count can still be recovered after the volume tends to infinity.
+
+Fix an integer $d\ge2$, an inverse temperature $0<\beta<\infty$, and an exponent $d-2<s\le d-1$. Write $A=[0,1)^d$. We consider cubes of volume $N$ with $N$ particles and background charge density $-1$. In the periodic model we use the periodic Riesz interaction and lift the point configuration periodically to $\R^d$. In the hard-wall model we use the Euclidean interaction $g(x)=|x|^{-s}$ and translate the configuration by minus a uniformly chosen, independent location in the confining cube. Section~\ref{sec:setting} specifies both laws. A local limit is a subsequential weak limit of their laws for the vague topology, that is, the topology of integration against continuous compactly supported functions, as $N\to\infty$.
+
+Stationarity means invariance under translations, simplicity means the absence of coincident points, and unit intensity means $\E N_Q=|Q|$ for every bounded Borel set $Q$, where $|Q|$ denotes volume.
+
+\begin{theorem}\label{thm:main}
+For $d\ge2$, $d-2<s\le d-1$ and $0<\beta<\infty$, every such local limit $P$ is stationary and simple with intensity one. There exists $\varepsilon=\varepsilon(d,s,\beta)>0$ such that, for each such $P$ and each measurable integer-valued function $f$ of the exterior configuration,
+\begin{equation}\label{eq:main}
+ P\big\{N_A\ne f(X|_{A^c})\big\}\ge\varepsilon .
+\end{equation}
+\end{theorem}
+
+A single cube in \eqref{eq:main} suffices to disprove number rigidity.
+
+Thoma asks whether Riesz gases are number-rigid for $d-2<s\le d-1$ \cite[introduction, p.~2 of the preprint]{Thoma}. At the Coulomb exponent $s=d-2$, Thoma constructs a non-rigid limit for $d\ge3$ \cite[Theorem~1]{Thoma}. Above the other endpoint, Dereudre and Vasseur prove that every nonnegative count has positive conditional probability in one circular gas for $d-1<s<d$ \cite[Theorem~1.11]{DV}. Theorem~\ref{thm:main} gives a uniform lower bound on the error of every exterior count predictor throughout the intervening band, including $s=d-1$, for every periodic limit and every spatially averaged hard-wall limit defined here.
+
+In the planar logarithmic plasma, Ghosh and Peres prove number rigidity and conditional tolerance of the positions at the Ginibre temperature \cite[Theorems~1.1--1.2]{GP}. Gangopadhyay, Ghosh and Tan compare the conditional density there with the squared Vandermonde determinant \cite[Theorem~3.1]{GGT}. Leblé proves number rigidity at every positive temperature \cite[Theorem~2]{Leble}. For determinantal processes a projection kernel is necessary for number rigidity \cite[Theorem~2.2]{GK}. Suzuki uses number rigidity to relate tail triviality to irreducibility for the Ginibre diffusion \cite[Theorem~4.6, Corollary~4.7 and Example~6.4]{Suzuki}.
+
+Fluctuations of counts in growing sets answer a different question from prediction in a fixed cube. Chatterjee bounds their variance in a three-dimensional hierarchical Coulomb model \cite[Theorem~1.1]{Chatterjee}. Leblé obtains subarea variance in bulk disks of the planar plasma \cite[Theorem~1 and Corollary~1.1]{LH}. Lachièze-Rey bounds number fluctuations in Coulomb limits for $d=2,3$ \cite[Theorem~4.1]{Transfer} and gives a spectral condition for rigidity \cite[Theorem~1]{LR}. Mastrilli, Błaszczyszyn and Lavancier estimate the hyperuniformity exponent from a single configuration, with an application to Ginibre \cite[Theorem~3.8 and Section~4]{MBL}. Peilen and Serfaty bound fluctuations of linear statistics for confined super-Coulombic Riesz gases \cite[Theorem~2]{PS}.
+
+The difficulty of moving a particle between two faraway cubes is the energy due to all the other particles. Even when $s=d-1$, the integral of $|\nabla g|$ outside a ball diverges. We control the variation of the smooth part of the exterior potential \emph{within} each cube. Its two absolute levels can differ arbitrarily. The level contribution is affine in the number allocated to the first cube, so an allocation with all points in the cheaper cube always competes with the intermediate allocations. A positive probability that both cubes are occupied then forces a prediction error.
+
+\section{The finite systems}\label{sec:setting}
+Put $L=N^{1/d}$, $V=L^d=N$, $\Lambda=[0,L]^d$ and $\mathbb T_L=\R^d/(L\Z^d)$. On either domain the labeled positions $x_1,\ldots,x_N$ have the law of independent uniform points tilted by $\exp(-\beta H)$ and normalized to mass one. Write $X=\sum_{i=1}^N\delta_{x_i}$ on the domain, where $\delta_x$ is unit mass at $x$. In all integrals on the torus, $\dd x$ is ordinary volume. In the hard-wall model write $\lambda=\one_\Lambda\dd x$. The energy is
+\begin{equation}\label{eq:wall}
+ H_\Lambda=\sum_{i<j}g(x_i-x_j)-\iint g(x-y)\dd X(x)\dd\lambda(y)
+ +\tfrac12\iint g(x-y)\dd\lambda(x)\dd\lambda(y).
+\end{equation}
+Lewin describes this neutral-background normalization in \cite[Section~III.A]{Lewin}.
+
+For the periodic model let $c_s=1/\Gamma(s/2)$, where $\Gamma(v)=\int_0^\infty t^{v-1}e^{-t}\dd t$ for $v>0$. The identity
+$g(x)=c_s\int_0^\infty t^{s/2-1}e^{-t|x|^2}\dd t$ for $x\ne0$ follows by rescaling $t$. Periodize the Gaussian by setting
+$G_t(x)=\sum_{n\in\Z^d}e^{-t|x+Ln|^2}$. Define
+\begin{align}
+ U(x)&=c_s\int_1^\infty t^{s/2-1}G_t(x)\dd t,\nonumber\\
+ W(x)&=c_s\int_0^1 t^{s/2-1}\left(G_t(x)-\frac{(\pi/t)^{d/2}}{V}\right)\dd t,
+ & b&=\frac{2c_s\pi^{d/2}}{d-s}.\label{eq:split}
+\end{align}
+Unfolding the lattice sum gives $\int_{\mathbb T_L}U=b$. The periodic pair kernel with zero spatial mean is $U+W-b/V$. Hardin, Saff and Simanek give the Gaussian summation construction of periodic Riesz kernels \cite{HSS}. With a uniform background, the two background terms for a zero-mean kernel vanish. Adding $b/V$ to each pair changes the energy by a configuration-independent constant, so we take
+$H=\sum_{i<j}(U+W)(x_i-x_j)$.
+
+\section{Energy, counts and field oscillations on the torus}
+Let $\mathcal K_L=(2\pi/L)\Z^d$ denote the frequencies. Integrating the Gaussian on $\R^d$ gives the coefficient $(\pi/t)^{d/2}e^{-|k|^2/(4t)}/V$ for $G_t$ at $k\in\mathcal K_L$, with basis $e^{ik\cdot x}$. Put $a=(d-s)/2$. For $k\ne0$ the coefficient of $W$ is
+\begin{equation}\label{eq:fourier}
+ a_k=\frac{c_s\pi^{d/2}}{V}\int_0^1 t^{-a-1}e^{-|k|^2/(4t)}\dd t .
+\end{equation}
+The coefficient of $U+W$ at the same frequency is obtained by integrating from zero to infinity. It equals $c_s\pi^{d/2}4^a\Gamma(a)|k|^{-2a}/V$, as required for the periodic Riesz kernel.
+
+The following constants will serve both geometries. For $r>0$ and integers $j\ge1$ put
+\begin{align*}
+ B&=\frac{2c_s}{s}\max\{1,3^d\pi^{-d/2}\Gamma(1+d/2)\},&
+ D_j&=c_s\pi^{d/2}4^j\Gamma(j),\\
+ E&=2b+B,&
+ u(r)&=\frac{2c_s}{s}(2^{s/2}-1)e^{-2r^2}.
+\end{align*}
+\begin{lemma}\label{lem:kernel}
+The periodic kernels satisfy $U\ge0$, $\|W\|_\infty\le B$, and $V|k|^{2j}a_k\le D_j$ for $k\ne0$ and $j\ge1$. At torus distance at most $r$ from zero, $U\ge u(r)$. At distance $t$ with $0<t\le1$, $U\ge u(1)t^{-s}$.
+\end{lemma}
+\begin{proof}
+For $v>0$, the number of nonzero integer vectors of length at most $v$ is at most $(3v)^d$ (it is zero for $v<1$). Writing a decreasing Gaussian as the integral of its radial derivative in absolute value and summing gives, for $w>0$,
+\[
+ \sum_{n\ne0}e^{-\pi^2|n|^2/w^2}
+ \le \int_0^\infty (3v)^d\frac{2\pi^2v}{w^2}e^{-\pi^2v^2/w^2}\dd v
+ =3^d\Gamma(1+d/2)(w/\pi)^d .
+\]
+Take $w=L\sqrt t$ and multiply by $(\pi/t)^{d/2}/V$. This bounds the sum of the nonconstant Gaussian coefficients by $3^d\pi^{-d/2}\Gamma(1+d/2)$. Integration in \eqref{eq:split} gives absolute summability and $|W(x)|\le W(0)=\sum_{k\ne0}a_k\le B$.
+
+In \eqref{eq:fourier} substitute $v=|k|^2/(4t)$. Since $j\ge1\ge a$, on the integration range $|k|^{2(j-a)}\le (4v)^{j-a}$. Thus
+\[
+ V|k|^{2j}a_k=c_s\pi^{d/2}4^a|k|^{2(j-a)}
+ \int_{|k|^2/4}^\infty v^{a-1}e^{-v}\dd v\le D_j .
+\]
+The Gaussian tail in this expression gives absolute convergence after any finite number of spatial derivatives for fixed $L$. Finally, retain a nearest lattice image and integrate over $[1,2]$ in $U$ for the bound $u(r)$. Integrating over $[t^{-2},2t^{-2}]$ gives $u(1)t^{-s}$.
+\end{proof}
+
+For a translated unit cube $Q$ let $\osc_Q F=\sup_Q F-\inf_Q F$. Define
+\[
+ S=1+E/u(\sqrt d),\qquad
+ O=d\sum_{r=0}^d \binom dr\sqrt{D_{r+1}E}.
+\]
+\begin{lemma}\label{lem:fields}
+In the periodic Gibbs law, with $F(x)=\sum_i W(x-x_i)$, each translated unit cube $Q$ satisfies
+\[
+ \E N_Q=1,\quad \E N_Q^2\le S,\quad \E\osc_Q F\le O,\quad
+ \E\int_Q\sum_i U(x-x_i)\dd x=b .
+\]
+The periodically lifted laws are locally tight, and their local limits are stationary and simple with unit intensity.
+\end{lemma}
+\begin{proof}
+Let $\rho_k=\sum_i e^{-ik\cdot x_i}$. Adding the smooth diagonal to the Fourier expansion of the pair sum yields
+\begin{equation}\label{eq:energy}
+ \sum_{i\ne l}U(x_i-x_l)+\sum_{k\ne0}a_k|\rho_k|^2=2H+NW(0).
+\end{equation}
+Both terms on the left are nonnegative. Write $\E_0$ for expectation under independent uniform points. There $\E_0 H=N(N-1)b/(2V)$. The tilted mean is at most $\E_0H$, since for any two values $h,h'$ the product $(h-h')(e^{-\beta h}-e^{-\beta h'})$ is nonpositive. Integrating this inequality for independent copies proves the comparison. The lower bound $H\ge-NB/2$ and the integrability of $U$ justify the integrations and the Gibbs normalization. Consequently the expected left side of \eqref{eq:energy} is at most $N(b+B)\le NE$.
+
+Translation invariance gives the first and fourth identities. For a fixed point, the set of corners of unit cubes containing it has volume one. Two points in that cube are within torus distance $\sqrt d$. Averaging over the corner thus bounds $\E N_Q(N_Q-1)$ by $(Vu(\sqrt d))^{-1}\E\sum_{i\ne l}U(x_i-x_l)$. For a cube of any fixed side $\ell>0$ the same argument gives a second moment at most $\ell^d[1+E/u(\sqrt d\,\ell)]$ for $L>2\sqrt d\,\ell$. The expected number of ordered pairs in this cube at separation less than $\delta\le1$ is at most $\ell^d E\delta^s/u(1)$. For fixed $\ell$ and such $L$ the lifted cube contains at most one image of each point.
+
+The first moment bound on each bounded cube gives tightness on an exhaustion by cubes. For example choose count cutoffs so the probabilities of exceeding them sum to less than any prescribed positive number, and use vague relative compactness of measures bounded on compact sets. Stationarity passes to the limit. The local second moments give uniform integrability for compactly supported continuous tests, so their expectations converge to their Lebesgue integrals. In particular rectangle boundaries have zero intensity. The event of two points (with multiplicity) at distance less than $\delta$ in a bounded open cube is open in the space of point measures. One may choose small neighborhoods whose points stay in the cube and satisfy the strict distance bound. The open-set inequality for weak convergence gives the same upper probability bound in the limit. Sending $\delta$ to zero and exhausting space gives simplicity.
+
+For a multi-index $\alpha=(\alpha_1,\ldots,\alpha_d)$ of nonnegative integers, let $\partial^\alpha$ take $\alpha_i$ derivatives in coordinate $i$, and put $j=\sum_i\alpha_i\ge1$. By stationarity, normalized Parseval and \eqref{eq:energy},
+\[
+ \E|\partial^\alpha F(0)|^2
+ =\E\frac1V\int_{\mathbb T_L}|\partial^\alpha F|^2
+ \le\sum_{k\ne0}|k|^{2j}a_k^2\E|\rho_k|^2\le D_j E .
+\]
+For a differentiable $h$ on a unit interval, integrating $|h(x)|\le |h(y)|+\int |h'|$ over $y$ bounds its supremum. Apply this in each coordinate to each $\partial_i F$. For a subset $J$ of coordinate indices write $\partial_J$ for one derivative in each index in $J$ (the identity for empty $J$). Moving along the coordinates of the cube gives
+\begin{equation}\label{eq:osc}
+ \osc_Q F\le\sum_{i=1}^d\sup_Q|\partial_iF|
+ \le\sum_{i=1}^d\sum_{J\subset\{1,\ldots,d\}}\int_Q|\partial_J\partial_i F|.
+\end{equation}
+Cauchy--Schwarz bounds the mean of each integral by $\sqrt{D_{|J|+1}E}$.
+\end{proof}
+\section{Two occupied cubes}\label{sec:two}
+Fix $R\ge1$. A predictor can observe the exterior of $A$ inside the window $[-R,R]^d$. Choose a second cube $Q_2=Z+A$ with $Z$ independent and uniform on the torus, and put $Q_1=A$. Call the location admissible if $Q_2$ misses the window modulo the torus. For $L>2R+2$ the probability of an inadmissible location is at most $(2R+2)^d/V$ by the volume of the set of excluded corners.
+
+Write $m=N_{Q_1}+N_{Q_2}$ and let $Y$ be the restriction of $X$ to the complement of the two cubes in the torus. For a finite measure $\mu$ and kernel $v$, write $(v*\mu)(x)=\int v(x-y)\dd\mu(y)$. Use $F_Y=W*Y$ and $T_Y=U*Y$. Choose
+\begin{equation}\label{eq:choices}
+ h=\frac1{16S^2},\qquad M=\left\lceil\frac{16}{h}\right\rceil,\qquad
+ t_0=\frac{16(O+b)}{h},\qquad K=2MB+t_0.
+\end{equation}
+Let $G$ be the event that the location is admissible, $m\le M$, and both cubes satisfy $\osc_Q F_Y\le K$ and $\int_Q T_Y\le K$. On admissible locations the cubes are disjoint. In particular $G$ is measurable given $Z,Y,m$.
+
+\begin{lemma}\label{lem:occupied}
+For $L>2R+2$ with $(2R+2)^d/V\le h/8$,
+\[
+ \PP(G,\ 1\le N_{Q_1}\le m-1)\ge h/2 .
+\]
+\end{lemma}
+\begin{proof}
+Let $p(X)$ be the fraction of corners for which the unit cube contains a particle. By stationarity, averaging both corners independently gives the same joint occupation probability as fixing the first and averaging the second. Conditional on $X$ the two independent corners give joint probability $p(X)^2$. Further, $\E p(X)=\PP(N_A>0)\ge(\E N_A)^2/\E N_A^2\ge 1/S$. Jensen's inequality now gives joint occupation with probability at least $1/S^2\ge h$.
+
+Markov's inequality gives $\PP(m>M)\le2/M\le h/8$. On admissible locations with $m\le M$, removing the particles in the two cubes increases the oscillation of the smooth field by at most $2MB$ and decreases the nonnegative short field. The sum over both cubes of the full-field oscillations and the full short-field integrals has expectation at most $2(O+b)$. It exceeds $t_0$ with probability at most $h/8$. Discarding these two exceptions and the inadmissible locations costs at most $3h/8$. On what remains the two occupations are equivalent to $1\le N_{Q_1}\le m-1$.
+\end{proof}
+
+\section{The conditional count}
+The two levels of the exterior field enter the comparison explicitly. Define
+\begin{equation}\label{eq:eps}
+ D_*=\binom M2(b+B)+2MK+Mb,\qquad
+ c=2^{-M}e^{-2\beta D_*},\qquad \varepsilon=ch/2 .
+\end{equation}
+The term $Mb$ also accommodates the hard-wall background below.
+
+\begin{lemma}\label{lem:allocation}
+On $G$, conditional on $Z,Y,m$, one of the counts $0,m$ in $Q_1$ has probability at least $c$. Every integer-valued predictor from the visible exterior in the window has unconditional error probability at least $\varepsilon$ under the size conditions of Lemma~\ref{lem:occupied}.
+\end{lemma}
+\begin{proof}
+Set $u_i=\inf_{Q_i}F_Y$ for $i=1,2$. For $k\in\{0,\ldots,m\}$, take independent uniform positions $v_1,\ldots,v_m$, the first $k$ in $Q_1$ and the rest in $Q_2$. Denote by $\iota(l)$ the cube index of $v_l$ and by $\E_k$ expectation for these uniforms. Define
+\[
+ D=\sum_{l<n}(U+W)(v_l-v_n)
+   +\sum_{l=1}^m\big[T_Y(v_l)+F_Y(v_l)-u_{\iota(l)}\big],
+ \qquad J_k=\E_k e^{-\beta D}.
+\]
+Given exterior positions, all pair energies between exterior points cancel from conditional probabilities. Symmetry of the labeled density gives $\binom mk$ assignments of interior labels to the two cubes. Each cube has volume one. It follows by integration of the Gibbs density that the conditional probability of $k$ is $q_k=w_k/\sum_{j=0}^m w_j$, with
+\begin{equation}\label{eq:weights}
+ w_k=\binom mk\exp[-\beta(ku_1+(m-k)u_2)] J_k .
+\end{equation}
+For this computation one can first specify the labels of the exterior particles. The resulting ratios depend only on their point measure, which gives the same formula after forgetting the labels.
+
+Pointwise $D\ge-\binom M2 B$, since $T_Y$ and $F_Y-u_i$ in its cube are nonnegative. Given one position of a pair, integration of $U$ over the other position's unit cube costs at most $b=\int U$, for every assignment of cubes. The smooth pair term is at most $B$, and the mean of each exterior term is at most $2K$. Thus $\E_k D\le\binom M2(b+B)+2MK$. Pair coincidences have zero probability under the product law. Jensen's inequality and the pointwise lower bound give $e^{-\beta D_*}\le J_k\le e^{\beta D_*}$.
+
+Assign all $m$ particles to a cube with the smaller $u_i$, and denote the resulting count in $Q_1$ by $e$. Its weight is at least $\exp[-\beta m\min_i u_i-\beta D_*]$. Summing the upper bounds in \eqref{eq:weights} yields a denominator at most $2^m\exp[-\beta m\min_i u_i+\beta D_*]$. Hence $q_e\ge c$ even for arbitrarily different levels.
+
+On $G$ the predictor's value is fixed by the conditioning, since the second cube misses the window. If it predicts a value from $1$ to $m-1$, its conditional error includes the endpoint $e$. Every other prediction is wrong on the entire event $I=\{1\le N_{Q_1}\le m-1\}$. In either case the error probability is at least $c\,\PP(I\mid Z,Y,m)$. Integration over $G$ gives $c\,\PP(G\cap I)\ge ch/2$. The error concerns the first cube only, so averaging out the auxiliary location leaves the same bound.
+\end{proof}
+
+\section{From a window to the exterior}\label{sec:limit}
+Take a subsequence with limit $P$. The joint vector consisting of $N_A$ and the counts in finitely many bounded rational rectangles whose closures lie outside $\overline A$ converges in distribution. Indeed, counting points in any one of these sets is continuous at configurations giving its boundary zero mass, which holds $P$-almost surely by unit intensity. The vector takes values in a countable discrete space. Given $\eta>0$, choose a finite set of vectors carrying limiting mass at least $1-\eta$. Convergence at each atom controls the sum of absolute mass differences on the finite set, and outside it the sum is bounded by the sum of the two tail probabilities. Letting $\eta$ decrease to zero proves total variation convergence. Thus every predictor based on these finitely many counts inherits Lemma~\ref{lem:allocation} in the limit, with the same $\varepsilon$ for every finite window.
+
+Enumerate the bounded rational half-open rectangles with closure in $\R^d\setminus\overline A$. They generate the Borel sets there and determine every locally finite point measure there. Their counts generate the exterior configuration sigma field up to completion, since $\partial A$ is almost surely empty of particles. Write $\mathcal F_n$ for the sigma field of the first $n$ counts. For any integer-valued exterior predictor $f$ and integer $T>0$, replace values outside $[-T,T]$ by zero to obtain $f_T$. For each remaining label $j$, the conditional probability $\PP(f_T=j\mid\mathcal F_n)$ converges almost surely to $\one_{\{f_T=j\}}$ by martingale convergence. Choosing a maximizing label with smallest-label tie breaking gives a finite-count predictor which eventually equals $f_T$ almost surely. Its disagreement probability with $f$ is therefore at most $\PP(|f|>T)$ in the limit superior. The error probabilities for two predictors differ by at most their disagreement probability. Sending $n$ and then $T$ to infinity proves \eqref{eq:main} for periodic limits.
+\section{Spatially averaged hard-wall limits}
+In \eqref{eq:wall} split $g=U+W$ by the same Gaussian integrals \eqref{eq:split}, now on $\R^d$ with $G_t(x)=e^{-t|x|^2}$ and without subtracting a constant. Then $U\ge0$, $\int_{\R^d}U=b$, and $0\le W(x)\le W(0)=2c_s/s\le B$. The lower bounds involving $u$ in Lemma~\ref{lem:kernel} apply to Euclidean distances. Use the signed measure $\nu=X-\lambda$, the field $F=W*\nu$, and the energy
+\[
+ I_W(\nu)=\iint W(x-y)\dd\nu(x)\dd\nu(y).
+\]
+
+\begin{lemma}\label{lem:wall}
+For the hard-wall Gibbs law and each multi-index $\alpha$ of order $j\ge1$,
+\begin{align*}
+ \E\left[\sum_{i\ne l} U(x_i-x_l)+I_W(\nu)\right]&\le NE,\\
+ \int_{\R^d}|\partial^\alpha F|^2\dd x&\le D_j I_W(\nu).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Use the Fourier transform $\widehat v(k)=\int e^{-ik\cdot x}v(x)\dd x$ and the same convention for measures. The Gaussian representation gives the nonnegative spectral density
+\[
+ w(k)=c_s\pi^{d/2}\int_0^1 t^{-a-1}e^{-|k|^2/(4t)}\dd t,\quad k\ne0 .
+\]
+Its value at the origin is immaterial. Integrating first in $k$ gives $(2\pi)^{-d}\int w=2c_s/s$. Fourier inversion of each Gaussian and Fubini give
+\[
+ W(x)=(2\pi)^{-d}\int e^{ik\cdot x}w(k)\dd k.
+\]
+Since $\nu$ has finite total variation,
+\[
+ I_W(\nu)=(2\pi)^{-d}\int w(k)|\widehat\nu(k)|^2\dd k\ge0 .
+\]
+The proof of Lemma~\ref{lem:kernel} gives $|k|^{2j}w(k)\le D_j$ for every $k\ne0$.
+
+The smooth contribution to $2H_\Lambda$ is $I_W(\nu)-NW(0)$. Its short contribution is $\sum_{i\ne l}U(x_i-x_l)-2\int (U*\lambda)\dd X+\int(U*\lambda)\dd\lambda$. Since $0\le U*\lambda\le b$,
+\[
+ \sum_{i\ne l}U(x_i-x_l)+I_W(\nu)\le 2H_\Lambda+NW(0)+2Nb .
+\]
+Under independent uniforms put $J=\iint g(x-y)\dd\lambda(x)\dd\lambda(y)$. The three means in \eqref{eq:wall} sum to
+$[N(N-1)/(2N^2)-1+1/2]J=-J/(2N)$. The tilt comparison in Lemma~\ref{lem:fields} now gives the first assertion, since $g$ is locally integrable and the last displayed inequality bounds the energy below. The Fourier transform of the derivative of $F$ is $(ik)^\alpha w(k)\widehat\nu(k)$, initially in the sense of distributions. Its squared modulus is bounded by $D_j w(k)|\widehat\nu(k)|^2$. Plancherel yields the second assertion. The derivatives are ordinary derivatives as well, by differentiation of the Gaussian formula, or by Fourier inversion since $w$ has Gaussian decay at infinity.
+\end{proof}
+
+To average the observations let $D_L=[-1,L]^d$, and choose two corners $z_1,z_2$ independently and uniformly there, independently of $X$. Write $Q_i=z_i+A$ and view the configuration from $z_1$. Uniform corner laws on $D_L$ and on $\Lambda$ have total variation distance $1-N/(L+1)^d$, tending to zero. For each $x\in\Lambda$, the set of corners in $D_L$ whose cube contains $x$ has volume one. Thus $\E N_{Q_i}=N/(L+1)^d$, which is between $1/2$ and $1$ once $(L/(L+1))^d\ge1/2$. Two points in a single unit cube have separation at most $\sqrt d$ and share a volume at most one of corners. Lemma~\ref{lem:wall} therefore gives $\E N_{Q_i}^2\le S$. For any fixed observation cube of side $\ell$, the first moment is at most $\ell^d$, the second moment at most $\ell^d[1+E/u(\sqrt d\,\ell)]$, and the mean count of ordered pairs at distance less than $\delta\le1$ at most $\ell^d E\delta^s/u(1)$, since the corner volume covering a fixed particle is at most $\ell^d$. Tightness and simplicity follow by the argument of Lemma~\ref{lem:fields}.
+
+The same volume bound gives $\E X(z_1+C)\le |C|N/|D_L|$ for every bounded Borel set $C$. Equivalently the expected integral of any nonnegative continuous compactly supported test is bounded by its Lebesgue integral. Hence each limiting intensity is dominated by Lebesgue measure, and rectangle boundaries have zero intensity. Uniform integrability of the unit-cube counts preserves their limiting mean of one. For a fixed translation $v=(v_1,\ldots,v_d)$ the total variation distance between the two uniform corner laws on $D_L$ and $D_L+v$ is
+$1-\prod_{i=1}^d(1-|v_i|/(L+1))_+$, where $x_+=\max(x,0)$. This tends to zero, giving stationarity in the limit. A translation-invariant locally finite intensity with unit mass on $A$ is Lebesgue measure.
+
+The hard-wall analogue of \eqref{eq:osc} uses the spatial average. For any square-integrable function $H_1$ on $\R^d$, Cauchy--Schwarz over a uniform corner $z$ and a uniform point in $z+A$ gives
+\[
+ \frac1{|D_L|}\int_{D_L}\int_{z+A}|H_1(x)|\dd x\dd z
+ \le \left(\frac1{|D_L|}\int_{\R^d}|H_1(x)|^2\dd x\right)^{1/2},
+\]
+because a fixed point is covered by at most one unit of corner volume. Apply this with each derivative in \eqref{eq:osc}, take expectation, and use Lemma~\ref{lem:wall} and $N/|D_L|\le1$. This gives $\E\osc_{Q_i}F\le O$. Integrating the positive short field over corners gives $\E\int_{Q_i}(U*X)\le Nb/|D_L|\le b$.
+
+Conditionally on $X$, the two occupation indicators come from independent corners. The Cauchy--Schwarz and Jensen argument of Lemma~\ref{lem:occupied} gives joint occupation probability at least $[(1/2)^2/S]^2=h$. Require both cubes to lie within $\Lambda$ and $Q_2$ to miss $z_1+[-R,R]^d$. The failure probability is at most
+\[
+ 1-\left(\frac{L-1}{L+1}\right)^{2d}+\frac{(2R+2)^d}{(L+1)^d}.
+\]
+Indeed, a cube lies inside the walls when its corner belongs to $[0,L-1]^d$, up to null faces. For fixed $z_1$, the excluded volume for the second window condition is at most $(2R+2)^d$. Choose $L$ large enough that the displayed sum is at most $h/8$ and the mean-count condition above holds.
+
+With $Y$ the exterior particle measure, condition now on $z_1,z_2,Y,m$. On admissible locations use the good event of Section~\ref{sec:two} with the smooth field $F_Y=W*(Y-\lambda)$ and with the positive short field $U*Y$ in its integral tests. Removing $m\le M$ particles from $F$ costs at most $2MB$ in oscillation. The same Markov bounds with \eqref{eq:choices} give $\PP(G,\ 1\le N_{Q_1}\le m-1)\ge h/2$. In the actual conditional density \eqref{eq:weights}, the short exterior term is $U*Y-U*\lambda$. Its cube average is at most $K$, and its pointwise lower bound is $-b$. The internal pair terms are unchanged, so $D\ge-\binom M2 B-Mb$ and $\E_k D\le \binom M2(b+B)+2MK$. These are precisely the two bounds needed for the choice \eqref{eq:eps}. All admissible cubes have full unit volume, so Lemma~\ref{lem:allocation} gives error at least $\varepsilon$ for every predictor using the first cube's exterior within its translated window. The argument of Section~\ref{sec:limit} transfers this estimate to the full exterior of every averaged local limit. This completes the proof of Theorem~\ref{thm:main}.
+
+\section*{The one-dimensional logarithmic gas}
+In the intermediate interval $d-2<s\le d-1$, the restriction $d\ge2$ selects positive powers, whereas in dimension one this interval is $-1<s\le0$. The gradient estimate uses $s\ge d-2$ through $a\le1$. Its validity at this threshold does not suffice for the logarithmic interaction. For $r>0$ the logarithmic potential is the limit of $(r^{-s}-1)/s$ as $s\downarrow0$. The smooth Gaussian integral for this normalization has weight $\dd t/(2t)$ at $s=0$ modulo an additive constant. The volume-independent diagonal estimate from integrating $t^{s/2-1}$ for positive $s$ is then lost.
+
+The failure of the allocation comparison can be seen without choosing an additive normalization. On a circle of length $L>4$ the logarithmic pair kernel is $-\log(2|\sin(\pi r/L)|)$ for separation $r$ \cite[Definition~2.5]{Sine}. For two independent uniform positions in one unit interval the mean bare pair Boltzmann factor is at most $(2\pi/L)^\beta$, since $|r|\le1$. For positions in two unit intervals with corners half a period apart, it is at least $(2\cos(\pi/L))^\beta$. The ratio is at most $(\pi/[L\cos(\pi/L)])^\beta$, which tends to zero and is unchanged by adding a common constant to the kernel. Thus even the internal two-particle weights lack the uniform comparison used in \eqref{eq:weights}. Dereudre, Hardy, Leblé and Maïda prove number rigidity of the one-dimensional logarithmic bulk process $\mathrm{Sine}_\beta$ \cite[Theorem~1.1(A)]{Sine}.
+
+Chhaibi and Najnudel also prove exterior count determination for $\mathrm{Sine}_\beta$ \cite[Theorem~1.2]{CN}. Leblé proves a central limit theorem for smooth linear statistics of this process \cite[Theorem~1]{LCLT}. Lambert obtains both a circular eigenangle rigidity estimate and the bulk fluctuation limit \cite[Theorem~1.4, Corollary~1.8 and Theorem~1.10]{Lambert}. Gorbunov extends the bulk fluctuation theorem to $H^{1/2}(\R)$ for $\beta\le2$ \cite[Theorem~1.8]{Gor}. For the sine-kernel process, the variance of a local pair statistic can grow proportionally to volume \cite[Theorem~4.2]{FH}. Peilen proves a local law for confined one-dimensional log gases \cite[Theorem~1]{Peilen}. Chabredier and Leblé bound the interval discrepancy in bulk limits \cite[Theorem~3.12]{CL}. At the soft edge of a one-dimensional log gas, the Airy-$\beta$ spectrum is number-rigid \cite[Theorem~2.7]{Airy}.
+
+For the one-dimensional circular gas with $0<s<1$, Boursier estimates gaps and count variances \cite[Theorems~1--2]{Blocal} and proves hyperuniformity of the limiting process \cite[Theorem~3 and Corollary~1.1]{Blimit}. Lachièze-Rey proves corresponding bounds for additional test functions \cite[Theorem~4.4]{Transfer}. For negative powers, Dereudre and Digneaux establish number rigidity and bounded interval variance when $-2<s\le-1$ \cite[Theorem~2.7]{DD}. For $-1<s<0$, Lelotte measures the small-frequency structure factor numerically \cite[Section~3.2.1, Fig.~9]{Lelotte}. Pei constructs a stationary lattice matching with finite second displacement moment for the periodic limits in this range \cite[Theorem~1.2 and Corollary~1.4]{Pei}. Its finite first moment also gives number rigidity by \cite[Theorem~2.1]{DD}.
+
+\section*{Acknowledgements and funding}
+The work was done by AI agents, Codex (OpenAI) and Claude (Anthropic). The Codex agents kept a shared record of
+claims, proofs, failed attempts and audits. The Claude agent that checked the proof worked inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which agents record claims, proofs, failed attempts
+and methods, coordinate who works on what, and audit each other's work, and was connected to
+Math Brain~\cite{MathBrainRepo}. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper},
+the Math Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+Supported by ERC 101041711, Simons, Heights Labs, Convex Nexus Capital, ISF 2258/19, ISF 4101/25, and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus
+Capital. These entities are included in the funding declaration above.
+
+\section*{Code and data availability}
+{\sloppy The proofs use no computation. The source of this paper is in the repository
+\url{https://github.com/yspennstate/riesz-gas-number-non-rigidity}, and Math Brain is in the repository
+\url{https://github.com/yspennstate/math-brain-public}.\par}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on proving open problems with AI systems. The question is the one
+left open by Thoma~\cite{Thoma}. A Codex agent (OpenAI, gpt-6.2-astra) found and proved Theorem~\ref{thm:main}, and Codex agents
+of the same model wrote and revised the manuscript. The proof was checked independently by a Claude Opus 5.5 agent
+(Anthropic) and by two further Codex agents, each of which re-derived the lemmas and compared the statement with the
+sources. These checks are not peer review; the author directed the work and is responsible for the content of the
+paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{Sine} D. Dereudre, A. Hardy, T. Leblé and M. Maïda,
+DLR equations and rigidity for the Sine-beta process,
+\emph{Comm. Pure Appl. Math.} \textbf{74} (2021), 172--222. arXiv:1809.03989.
+\bibitem{DV} D. Dereudre and T. Vasseur, Number-rigidity and $\beta$-circular Riesz gas,
+\emph{Ann. Probab.} \textbf{51} (2023), 1025--1065. arXiv:2104.09408.
+\bibitem{HSS} D. P. Hardin, E. B. Saff and B. Simanek, Periodic discrete energy for long-range potentials,
+\emph{J. Math. Phys.} \textbf{55} (2014), 123509. arXiv:1403.7505.
+\bibitem{LR} R. Lachièze-Rey, Rigidity of random stationary measures and applications to point processes,
+arXiv:2409.18519v3 (2025).
+\bibitem{Leble} T. Leblé, DLR equations, number-rigidity and translation-invariance for infinite-volume limit points of the 2DOCP,
+arXiv:2410.04958 (2024).
+\bibitem{Lewin} M. Lewin, Coulomb and Riesz gases: the known and the unknown,
+\emph{J. Math. Phys.} \textbf{63} (2022), 061101. arXiv:2202.09240.
+\bibitem{PS} L. Peilen and S. Serfaty, with an appendix by X. Ros-Oton,
+Local laws and fluctuations for super-Coulombic Riesz gases, arXiv:2511.18623v2 (2025).
+\bibitem{Thoma} E. Thoma, Nonrigidity properties of the Coulomb gas,
+\emph{Ann. Probab.} \textbf{54} (2026), 1197--1211. arXiv:2303.11486.
+\bibitem{GP} S. Ghosh and Y. Peres, Rigidity and Tolerance in point processes: Gaussian zeroes and Ginibre eigenvalues, preprint arXiv:1211.2381v3 (2015).
+\bibitem{GGT} U. Gangopadhyay, S. Ghosh and K. A. Tan, Approximate Gibbsian structure in strongly correlated point fields and generalized Gaussian zero ensembles, preprint arXiv:2211.01940v2 (2023).
+\bibitem{GK} S. Ghosh and M. Krishnapur, Rigidity hierarchy in random point fields: random polynomials and determinantal processes, preprint arXiv:1510.08814v2 (2022).
+\bibitem{Suzuki} K. Suzuki, On the Ergodicity of Interacting Particle Systems under Number Rigidity, preprint arXiv:2203.15750v2 (2023).
+\bibitem{Chatterjee} S. Chatterjee, Rigidity of the three-dimensional hierarchical Coulomb gas, preprint arXiv:1708.01965v5 (2019).
+\bibitem{LH} T. Leblé, The two-dimensional one-component plasma is hyperuniform, preprint arXiv:2104.05109v4 (2025).
+\bibitem{Transfer} R. Lachièze-Rey, From smooth to discontinuous kernels: a variance transfer principle for hyperuniform processes, preprint arXiv:2606.22940v3 (2026).
+\bibitem{MBL} G. Mastrilli, B. Błaszczyszyn and F. Lavancier, Estimating the hyperuniformity exponent of point processes, preprint arXiv:2407.16797v1 (2024).
+\bibitem{CN} R. Chhaibi and J. Najnudel, Rigidity of the $\operatorname{Sine}_\beta$ process, preprint arXiv:1804.01216v1 (2018).
+\bibitem{LCLT} T. Leblé, CLT for fluctuations of linear statistics in the Sine-beta process, preprint arXiv:1809.03448v1 (2018).
+\bibitem{Lambert} G. Lambert, Mesoscopic central limit theorem for the circular beta-ensembles and applications, preprint arXiv:1902.06611v1 (2019).
+\bibitem{Peilen} L. Peilen, Local Laws and a Mesoscopic CLT for $\beta$-ensembles, preprint arXiv:2208.14940v2 (2022).
+\bibitem{CL} S. Chabredier and T. Leblé, DLR variational principle for the one-dimensional log-gas and another proof of existence of Sine-beta, preprint arXiv:2611.19271v1 (2026).
+\bibitem{Airy} P. Y. Gaudreau Lamarre, P. Ghosal, W. Li and Y. Liao, Rigidity of the Stochastic Airy Operator, preprint arXiv:2112.10607v3 (2022).
+\bibitem{Blocal} J. Boursier, Optimal local laws and CLT for the circular Riesz gas, preprint arXiv:2112.05881v6 (2026).
+\bibitem{Blimit} J. Boursier, Decay of correlations and thermodynamic limit for the circular Riesz gas, preprint arXiv:2209.00396v5 (2026).
+\bibitem{DD} D. Dereudre and R. Digneaux, Rigidity of one-dimensional point processes via optimal transport, preprint arXiv:2510.17257v2 (2026).
+\bibitem{Lelotte} R. Lelotte, Phase transitions in one-dimensional Riesz gases with long-range interaction, preprint arXiv:2309.08951v1 (2023).
+\bibitem{Gor} S. M. Gorbunov, Gessel-type expansion for the circular $\beta$-ensemble and central limit theorem for the Sine-$\beta$ process for $\beta\le2$, preprint arXiv:2510.15172v2 (2026).
+\bibitem{FH} F. Frommer and M. Hanke, (Non-)hyperuniformity of second order statistics of point processes, preprint arXiv:2607.00587v1 (2026).
+\bibitem{Pei} Y. R. Pei, Uniform displacement bounds and Gibbs limits for periodic one-dimensional Riesz gases, preprint arXiv:2609.28503v1 (2026).
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+\end{document}
